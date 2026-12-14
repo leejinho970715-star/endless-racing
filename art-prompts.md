@@ -13,3 +13,11 @@ Square 2x2 atlas of isolated original arcade game logo symbols on truly transpar
 ## Share cover and thumbnail
 
 `dist/art/share-cover.jpg` also supplies the hub’s 640×336 thumbnail. ImageGen prompt: wide arcade cover with “ENDLESS RACING” as two lines of oversized ivory and electric cyan pixel lettering on the left, a futuristic silver-purple sports car on a wet neon avenue on the right, fuchsia reflections and cyan speed streaks. The existing game backdrop supplied the setting.
+
+## 3D racing sprites
+
+ImageGen used `dist/art/stage.jpg` as the color and lighting reference for three separate rear-view transparent PNG sprites. Each silhouette was cropped and exported at 420 px wide.
+
+- `dist/art/racer.png` shows a low purple titanium sports car with a cyan taillight and twin open exhaust ports for the animated booster effect.
+- `dist/art/traffic.png` shows a compact boxy orange and graphite traffic vehicle with amber tail lamps.
+- `dist/art/barricade.png` shows a low matching road barrier with amber LEDs and orange warning stripes.

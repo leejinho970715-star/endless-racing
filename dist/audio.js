@@ -7,6 +7,46 @@ export function createAudio() {
   let timer;
   let next = 0;
   let beat = 0;
+  let motor;
+  let lastEngine = -Infinity;
+
+  function createEngine() {
+    const low=context.createOscillator();
+    const high=context.createOscillator();
+    const filter=context.createBiquadFilter();
+    const volume=context.createGain();
+    const thrust=context.createGain();
+    const wash=context.createBufferSource();
+    const band=context.createBiquadFilter();
+    const noise=context.createBuffer(1,context.sampleRate,context.sampleRate);
+    const samples=noise.getChannelData(0);
+    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    low.type='sawtooth';high.type='triangle';
+    filter.type='lowpass';filter.Q.value=1.1;
+    band.type='bandpass';band.Q.value=.7;band.frequency.value=620;
+    volume.gain.value=0;thrust.gain.value=0;
+    wash.buffer=noise;wash.loop=true;
+    low.connect(filter);high.connect(filter);filter.connect(volume).connect(output);
+    wash.connect(band).connect(thrust).connect(output);
+    low.start();high.start();wash.start();
+    return {low,high,filter,volume,thrust,band};
+  }
+
+  function engine(speed,boost) {
+    if (!context || context.state==='closed') return;
+    if (!motor && !speed) return;
+    const now=context.currentTime;
+    if (speed && now-lastEngine<.035) return;
+    lastEngine=now;
+    motor??=createEngine();
+    const rpm=33+speed*.29;
+    motor.low.frequency.setTargetAtTime(rpm,now,.07);
+    motor.high.frequency.setTargetAtTime(rpm*1.51,now,.07);
+    motor.filter.frequency.setTargetAtTime(170+speed*1.6+boost*370,now,.07);
+    motor.band.frequency.setTargetAtTime(520+boost*640,now,.08);
+    motor.volume.gain.setTargetAtTime(speed?.07+boost*.09:0,now,.09);
+    motor.thrust.gain.setTargetAtTime(speed?boost*.24:0,now,.08);
+  }
 
   function tone(from, to, duration, volume, kind, time = context.currentTime) {
     const oscillator = context.createOscillator();
@@ -59,6 +99,7 @@ export function createAudio() {
 
   return {
     unlock,
+    engine,
     playing(active) { playing = active; },
     mute(value) { muted = value; syncGain(); if (!muted) unlock(); },
     effect(kind) {
