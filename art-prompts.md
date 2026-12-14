@@ -9,3 +9,7 @@ Wide 16:9 realistic neon cyberpunk NIGHT artwork for a fast browser arcade racin
 ## brand
 
 Square 2x2 atlas of isolated original arcade game logo symbols on truly transparent background. Precisely separated, wide gutters, equal tiles. TOP LEFT neon cyan futuristic sports car shown from behind in a purple lightning loop, TOP RIGHT cheeky copper clockwork robot head with tiny mechanical cowboy hat in a golden circular gear, BOTTOM LEFT bright polished golden spherical ball above a simple magma splash. Bottom right empty. Bold clean readable chunky game icon silhouettes with no enclosing square, no text. Center each in own quadrant and leave clear negative space. True PNG alpha.
+
+## Share cover and thumbnail
+
+`dist/art/share-cover.jpg` also supplies the hub’s 640×336 thumbnail. ImageGen prompt: wide arcade cover with “ENDLESS RACING” as two lines of oversized ivory and electric cyan pixel lettering on the left, a futuristic silver-purple sports car on a wet neon avenue on the right, fuchsia reflections and cyan speed streaks. The existing game backdrop supplied the setting.
